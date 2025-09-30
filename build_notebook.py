@@ -65,13 +65,15 @@ df["pass_accuracy"] = df.accuratePasses / df.totalPasses.replace(0, np.nan)
 df["cross_accuracy"] = df.accurateCrosses / df.totalCrosses.replace(0, np.nan)
 df["tackle_success"] = df.effectiveTackles / df.totalTackles.replace(0, np.nan)
 df["long_ball_share"] = df.totalLongBalls / df.totalPasses.replace(0, np.nan)
+df["long_ball_accuracy"] = df.accurateLongBalls / df.totalLongBalls.replace(0, np.nan)
 
 FEATURES = {
     "shotsOnTarget": "Shots on target", "totalShots": "Shots", "shot_accuracy": "Shot accuracy",
     "possessionPct": "Possession", "pass_accuracy": "Pass accuracy",
     "totalCrosses": "Crosses", "cross_accuracy": "Cross accuracy", "long_ball_share": "Long-ball share",
-    "wonCorners": "Corners", "blockedShots": "Blocked shots", "totalTackles": "Tackles attempted",
-    "tackle_success": "Tackle success", "interceptions": "Interceptions", "totalClearance": "Clearances",
+    "totalLongBalls": "Long balls", "long_ball_accuracy": "Long-ball accuracy",
+    "wonCorners": "Corners", "penaltyKickShots": "Penalties taken", "blockedShots": "Blocked shots", "totalTackles": "Tackles attempted",
+    "effectiveTackles": "Tackles won", "tackle_success": "Tackle success", "interceptions": "Interceptions", "totalClearance": "Clearances",
     "foulsCommitted": "Fouls", "yellowCards": "Yellow cards", "redCards": "Red cards", "offsides": "Offsides",
 }
 F = list(FEATURES)
@@ -130,6 +132,7 @@ md(r"""
 - **Possession barely matters in the leagues** (0.13 PL, 0.05 La Liga). Teams with more of the ball win only 38% to 46% of the time. It matters more in the **Champions League (0.30)**, where the gap between teams is wider.
 - **More crosses goes with losing** (teams that out-cross their opponent win 33%). Teams that are behind tend to hit a lot of balls into the box.
 - **Red cards** hurt in every competition.
+- **Penalties** matter when they happen: teams that took more penalties than their opponent won 60% of those matches, second only to shots on target. They are rare (about one every seven team-matches), so the overall correlation is modest (0.20).
 """)
 
 md("## 3. All stats together: which ones still matter after accounting for the rest?")
@@ -167,7 +170,7 @@ plt.tight_layout(); plt.show()
 md(r"""
 **Reading the coefficients:** each one is the change in the log-odds of winning when that difference rises by one standard deviation, with the other stats held fixed.
 
-- **Shots on target** has the largest positive coefficient in all three competitions. In the random forest its permutation importance (about 0.14) is 2 to 4 times the next stat.
+- **Shots on target** has the largest positive coefficient in all three competitions. In the random forest it is also the most important stat in every competition, 1.2 to 2.1 times the next one.
 - **Possession** turns positive once shots are accounted for (about +1): with the same shots, the side with more of the ball wins more often.
 - **Crosses** has the largest negative coefficient. Lots of crosses is a sign of a team chasing the game.
 - **Clearances and long-ball share** are positive because teams that lead defend deep and clear the ball. Here the score drives the stat, not the other way round.
@@ -191,7 +194,7 @@ pd.DataFrame({k: v["coef"].rename(lambda x: FEATURES[x[:-5]]) for k, v in proc.i
 """)
 
 md(r"""
-Without shooting stats the AUC drops from 0.87 to 0.77. Shooting is the last step that turns play into wins.
+Without shooting stats the AUC drops from 0.88 to 0.79. Shooting is the last step that turns play into wins.
 Among the rest, **corners, possession, long-ball share and clearances** are positive, and **crosses and red cards** are negative.
 Many clearances and few crosses mostly describe the **state of the game** (the leading side defends, the trailing side crosses), so cause and effect run backwards.
 To remove that effect, the next step looks at **whole seasons**.
@@ -231,7 +234,7 @@ plt.tight_layout(); plt.show()
 md(r"""
 **The twist:** in a single match, possession correlates with winning at only 0.12 (all competitions). Over a season, the possession difference correlates with points per game at **0.68**.
 Strong teams have more of the ball all season; they just give it up in matches where they are already ahead.
-- At season level the strongest stat is still **shots on target (r = 0.82)**, then shots (0.73), possession (0.68) and pass accuracy (0.65).
+- At season level the strongest stat is still **shots on target (r = 0.82)**, then shots (0.73), long-ball accuracy (0.72), possession (0.68) and pass accuracy (0.65). Good teams don't avoid long balls; their long balls reach a teammate.
 - **Interceptions (-0.66), long-ball share (-0.63), tackles attempted (-0.51) and clearances (-0.48)** are negative: weaker teams spend the season defending and clearing.
 
 So **possession marks a strong team; shots on target win the match.**
@@ -487,7 +490,7 @@ print("saved docs/results.json")
 md(r"""
 ## 10. Conclusions
 
-1. **Shots on target is the stat that matters most.** Correlation with winning is 0.46 to 0.60 per match and 0.82 per season, and its model importance is 2 to 4 times the next stat. With 3 more shots on target than the opponent, teams win 63% to 74% of the time; with 6 or more, over 84%.
+1. **Shots on target is the stat that matters most.** Correlation with winning is 0.46 to 0.60 per match and 0.82 per season, and it is the most important stat in the models for every competition. With 3 more shots on target than the opponent, teams win 63% to 74% of the time; with 6 or more, over 84%.
 2. **Shots on target beat shots.** Total shots (r about 0.3) is much weaker than shots on target (r about 0.5). Quality beats quantity.
 3. **Possession marks a strong team but doesn't decide a match.** Per match it correlates with winning at 0.12 (0.13 PL, 0.05 La Liga), because leading teams often give up the ball. Per season it correlates with points at 0.68. It matters more per match in the Champions League (0.30).
 4. **Read defending and crossing stats backwards.** Many clearances and long balls usually mean protecting a lead; many crosses usually mean chasing the game.

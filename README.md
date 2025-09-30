@@ -4,11 +4,11 @@
 
 **Website:** https://uhonglim.github.io/football-win-factors/
 
-We compared 18 match stats across 767 games from the 2022/23 Premier League, La Liga and Champions League. The stat that matters most is shots on target: teams with more than their opponent won 63% of matches, and teams with three more won two in three. Teams with more of the ball won only 43%. Possession marks a strong team over a season, but it doesn't decide a single match.
+We compared 22 match stats across 767 games from the 2022/23 Premier League, La Liga and Champions League. The stat that matters most is shots on target: teams with more than their opponent won 63% of matches, and teams with three more won two in three. Teams with more of the ball won only 43%. Possession marks a strong team over a season, but it doesn't decide a single match.
 
 ## Findings
 
-1. **Shots on target matters most.** Correlation with winning is 0.46 to 0.60 per match and 0.82 per season, and its model importance is 2 to 4 times the next stat.
+1. **Shots on target matters most.** Correlation with winning is 0.46 to 0.60 per match and 0.82 per season, and it is the most important stat in the models for every competition.
 2. **Shots on target beat shots.** Total shots correlates around 0.3 with winning, shots on target around 0.5.
 3. **Possession marks a strong team but doesn't decide a match.** Per match the correlation is 0.12; per season it is 0.68. Teams that lead often give up the ball.
 4. **Some stats follow the score.** Many clearances and long balls usually mean protecting a lead; many crosses usually mean chasing the game.

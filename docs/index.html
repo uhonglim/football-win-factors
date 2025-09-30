@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>What Wins Football Matches</title>
-<meta name="description" content="We compared 18 match stats across 767 Premier League, La Liga and Champions League games from 2022/23. Shots on target mattered far more than anything else.">
+<meta name="description" content="We compared 22 match stats across 767 Premier League, La Liga and Champions League games from 2022/23. Shots on target mattered far more than anything else.">
 <meta property="og:title" content="What wins football matches?">
-<meta property="og:description" content="767 matches, 18 stats, one clear answer: shots on target.">
+<meta property="og:description" content="767 matches, 22 stats, one clear answer: shots on target.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap" rel="stylesheet">
@@ -165,7 +165,7 @@ footer a { color: var(--ink2); }
 
 <header class="wrap hero">
   <h1>What wins football matches?</h1>
-  <p class="lede">We compared 18 match stats across <span data-n="total">767</span> games from the 2022/23 Premier League, La Liga and Champions League.</p>
+  <p class="lede">We compared 22 match stats across <span data-n="total">767</span> games from the 2022/23 Premier League, La Liga and Champions League.</p>
   <div class="versus">
     <div class="vs-card win">
       <div class="num" id="hero-sot">63%</div>
@@ -215,6 +215,7 @@ footer a { color: var(--ink2); }
 <section>
   <h2>Shots on target is far ahead of the rest</h2>
   <p class="col muted">How often a team won when it beat its opponent on each stat. Hover or tap a bar to see what the stat means. The dashed line is the average win rate.</p>
+  <p class="col muted">Penalties come close, but only about one match in four has one at all. Shots on target happen in every game.</p>
   <div class="card">
     <div class="seg" role="group" aria-label="Competition" id="seg-rank"></div>
     <div class="chart" id="c-rank"></div>
@@ -369,6 +370,10 @@ const ABOUT = {
   yellowCards: "Official warnings to a player.",
   redCards: "A player sent off. The team plays the rest of the match with one fewer.",
   offsides: "Times a player was caught too far forward when the ball was passed.",
+  totalLongBalls: "Passes kicked a long way upfield, often over the midfield.",
+  long_ball_accuracy: "The share of long balls that reached a teammate.",
+  penaltyKickShots: "Penalty kicks taken: a free shot from 11 metres after a foul in the penalty area.",
+  effectiveTackles: "Tackles that won the ball back.",
 };
 const css = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
 const pct = v => Math.round(v * 100) + "%";
